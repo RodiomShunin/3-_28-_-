@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="#">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа - Бегущая строка</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+
+    <!-- Блок 1: Заголовок -->
+    <div class="block">
+        <h3>Лабораторная работа</h3>
+        <p>Выполнил: Шунин Р.И.</p>
+        <p>Группа: 25ВП2</p>
+        <p>Вариант: 28</p>
+    </div>
+
+    <!-- Блок 2: Задание -->
+    <div class="block">
+        <h3>Задание</h3>
+        <p>Реализовать управление бегущей строкой.
+           Пользователь задаёт текст сообщения, время начала демонстрации
+           и длительность показа в секундах. Бегущая строка отображается
+           в отведённое время с фиксированной скоростью. При совпадении
+        времени начала двух сообщений выводится ошибка.</p>
+    </div>
+
+    <!-- Блок 3: Ввод данных -->
+    <div class="block">
+        <h3>Ввод данных</h3>
+        <label for="msgText">Текст сообщения:</label>
+        <input type="text" id="msgText" placeholder="Введите текст"><br>
+
+        <label for="startTime">Время начала (чч:мм:сс):</label>
+        <input type="time" id="startTime" step="1"><br>
+
+        <label for="duration">Длительность (сек):</label>
+        <input type="number" id="duration" min="1" value="5"><br>
+
+        <button onclick="mainFunction('schedule')">Запустить по расписанию</button>
+        <button onclick="mainFunction('now')">Запустить прямо сейчас</button>
+
+        <div id="errorBlock"></div>
+    </div>
+
+    <!-- Блок 4: Поле бегущей строки -->
+    <div class="block">
+        <h3>Бегущая строка</h3>
+        <div id="marqueeArea"></div>
+    </div>
+
+    <!-- Блок 5: Таблица -->
+    <div class="block">
+        <h3>Таблица запусков</h3>
+        <table id="resultTable">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Текст сообщения</th>
+                    <th>Время запуска</th>
+                    <th>Продолжительность</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
